@@ -235,7 +235,7 @@ private struct FileSearchIgnoreSection: View {
     var body: some View {
         Section {
             ForEach(patterns, id: \.self) { pattern in
-                PatternRow(pattern: pattern) { remove(pattern) }
+                SettingsPatternRow(pattern: pattern) { remove(pattern) }
             }
 
             // Titled, a grouped form squeezes the field into a sliver too narrow to click.
@@ -312,24 +312,4 @@ private func chooseFolders(message: String) -> [URL]? {
     NSApp.activate()
     guard panel.runModal() == .OK else { return nil }
     return panel.urls
-}
-
-private struct PatternRow: View {
-    let pattern: String
-    let onRemove: () -> Void
-
-    var body: some View {
-        LabeledContent {
-            Button(action: onRemove) {
-                Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(.tertiary)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Remove \(pattern)")
-        } label: {
-            Text(pattern)
-                .lineLimit(1)
-                .truncationMode(.middle)
-        }
-    }
 }

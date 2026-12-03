@@ -156,6 +156,26 @@ extension SettingsRow where Icon == EmptyView {
     }
 }
 
+struct SettingsPatternRow: View {
+    let pattern: String
+    let onRemove: () -> Void
+
+    var body: some View {
+        LabeledContent {
+            Button(action: onRemove) {
+                Image(systemName: "xmark.circle.fill")
+                    .foregroundStyle(.tertiary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Remove \(pattern)")
+        } label: {
+            Text(pattern)
+                .lineLimit(1)
+                .truncationMode(.middle)
+        }
+    }
+}
+
 struct SettingsScopeRow: View {
     let scope: String
     let path: String

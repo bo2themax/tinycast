@@ -92,8 +92,14 @@ which holds ~120 background-agent bundles. There is no reliable way to filter th
 Tinycast itself, Mission Control, Siri, Time Machine, Screenshot, System Information, Font Book.
 Don't reintroduce such a heuristic.
 
-`AppIndex.start(settings:)` observes `$searchScopes`, so an edit re-indexes immediately; overlapping
-refreshes collapse into a single trailing scan.
+Settings → Applications → Ignore Patterns (`applicationIgnorePatterns`) leaves apps out of the scan
+by name or path, so one path can hide one copy where hiding by bundle ID hides them all (#2032).
+The list ships empty and uses File Search's matcher, `FileSearchIgnoreList`: a bare name or glob
+matches anywhere, a path or `~/` pattern the whole path. The scan tests each scope, every folder and
+bundle it enumerates, and the embedded-app folders, so an ignored folder drops every app in it.
+
+`AppIndex.start(settings:)` observes `$searchScopes` and the ignore patterns, so an edit re-indexes
+immediately; overlapping refreshes collapse into a single trailing scan.
 
 ## Search fields
 

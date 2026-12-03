@@ -116,6 +116,12 @@ final class AppSettings {
         didSet { defaults.set(searchScopes, forKey: Key.searchScopes.rawValue) }
     }
 
+    var applicationIgnorePatterns: [String] {
+        didSet {
+            defaults.set(applicationIgnorePatterns, forKey: Key.applicationIgnorePatterns.rawValue)
+        }
+    }
+
     var launcherShowsSuggestions: Bool {
         didSet {
             defaults.set(launcherShowsSuggestions, forKey: Key.launcherShowsSuggestions.rawValue)
@@ -752,6 +758,7 @@ final class AppSettings {
         case .compactMode: adopt(\.compactMode, from: stored)
         case .compactBarCommands: adopt(\.compactBarCommands, from: stored)
         case .searchScopes: adopt(\.searchScopes, from: stored)
+        case .applicationIgnorePatterns: adopt(\.applicationIgnorePatterns, from: stored)
         case .launcherShowsSuggestions: adopt(\.launcherShowsSuggestions, from: stored)
         case .rootSearchSensitivity: adopt(\.rootSearchSensitivity, from: stored)
         case .openOnCursorScreen: adopt(\.openOnCursorScreen, from: stored)
@@ -932,6 +939,8 @@ final class AppSettings {
         // Unset seeds the defaults; a stored empty array is a deliberately cleared list.
         searchScopes =
             defaults.stringArray(forKey: Key.searchScopes.rawValue) ?? SearchScopes.defaults
+        applicationIgnorePatterns =
+            defaults.stringArray(forKey: Key.applicationIgnorePatterns.rawValue) ?? []
         launcherShowsSuggestions =
             defaults.object(forKey: Key.launcherShowsSuggestions.rawValue) == nil
             || defaults.bool(forKey: Key.launcherShowsSuggestions.rawValue)

@@ -565,20 +565,21 @@ final class AppIndex {
         publishEntries()
     }
 
-    /// Wires the scopes, re-indexing on edit rather than waiting for the next open.
+    /// Wires scopes and ignore patterns, re-indexing on edit rather than waiting for the next open.
     func start(settings: AppSettings) {
         self.settings = settings
-        observeSearchScopes()
+        observeScanSettings()
     }
 
     /// Fires synchronously on main before the write lands, so the task re-arms, then rescans.
-    private func observeSearchScopes() {
+    private func observeScanSettings() {
         withObservationTracking {
             _ = settings?.searchScopes
+            _ = settings?.applicationIgnorePatterns
         } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
-                self.observeSearchScopes()
+                self.observeScanSettings()
                 await self.refresh()
             }
         }
@@ -595,12 +596,16 @@ final class AppIndex {
         repeat {
             refreshPending = false
             let scopes = settings?.searchScopes ?? SearchScopes.defaults
+            let ignore = FileSearchIgnoreList(
+                patterns: settings?.applicationIgnorePatterns ?? [],
+                homeDirectory: FileManager.default.homeDirectoryForCurrentUser)
             let reusingPanes = paneCache
             let languages = BundleLocalization.indexedLanguages(systemLanguages())
             let reusing = BundleNameCache(reusing: nameCache, languages: languages)
             let (found, cache, panes) = await Task.detached(priority: .utility) {
                 AppIndex.scan(
-                    scopes: scopes, languages: languages, cache: reusing, paneCache: reusingPanes)
+                    scopes: scopes, ignore: ignore, languages: languages, cache: reusing,
+                    paneCache: reusingPanes)
             }.value
             nameCache = cache
             paneCache = panes
@@ -618,7 +623,7 @@ final class AppIndex {
     }
 
     nonisolated private static func scan(
-        scopes: [String], languages: [String], cache: BundleNameCache,
+        scopes: [String], ignore: FileSearchIgnoreList, languages: [String], cache: BundleNameCache,
         paneCache: SettingsPaneScanner.Cache?
     ) -> ([AppEntry], BundleNameCache, SettingsPaneScanner.Cache?) {
         Signposts.interval("AppIndex.scan") {
@@ -626,7 +631,7 @@ final class AppIndex {
             var indexByBundleID: [String: Int] = [:]
             var paths = Set<String>()
             var result: [AppEntry] = []
-            for url in SearchScopes.appBundles(in: scopes) {
+            for url in SearchScopes.appBundles(in: scopes, ignoring: ignore) {
                 let path = url.resolvingSymlinksInPath().standardizedFileURL.path
                 guard paths.insert(path).inserted else { continue }
                 let bundle = Bundle(url: url)

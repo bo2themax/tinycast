@@ -42,6 +42,7 @@ struct SettingsBackup: Codable {
         var compactMode: Bool?
         var compactBarCommands: [String]?
         var searchScopes: [String]?
+        var applicationIgnorePatterns: [String]?
         var launcherShowsSuggestions: Bool?
         var rootSearchSensitivity: String?
         var openOnCursorScreen: Bool?

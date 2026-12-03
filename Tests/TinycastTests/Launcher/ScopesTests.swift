@@ -189,6 +189,34 @@ struct ScopesTests {
         #expect(SearchScopes.normalize(paths) == expected)
     }
 
+    @Test func ignorePatternsHideOneCopyByPathAndAnyAppOrFolderByName() throws {
+        let fixture = try AppFolders()
+        let xcode = try xcodeFixture(in: fixture.root)
+        let tools = xcode.deletingLastPathComponent()
+        let beta = tools.appending(path: "Xcode-beta.app/Contents/Applications/Instruments.app")
+        try Self.directory(beta)
+        func found(_ scopes: [URL], _ patterns: [String]) -> [String] {
+            let ignore = FileSearchIgnoreList(patterns: patterns, homeDirectory: fixture.root)
+            return SearchScopes.appBundles(in: scopes.map(\.path), ignoring: ignore).map {
+                $0.pathComponents.dropFirst(tools.pathComponents.count).joined(separator: "/")
+            }.sorted()
+        }
+        #expect(
+            found([tools], ["~/Tools/Xcode.app/Contents/Applications"]) == [
+                "Xcode-beta.app", "Xcode-beta.app/Contents/Applications/Instruments.app", "Xcode.app",
+                "Xcode.app/Contents/Developer/Applications/Simulator.app"
+            ])
+        #expect(
+            found([tools], ["*-beta.app", "simul*.APP"]) == [
+                "Xcode.app", "Xcode.app/Contents/Applications/Instruments.app"
+            ])
+        #expect(found([xcode], ["Xcode.app"]).isEmpty)
+        let vendor = SearchScopes.appBundles(
+            in: [fixture.vendor.path],
+            ignoring: FileSearchIgnoreList(patterns: ["Deeper"], homeDirectory: fixture.root))
+        #expect(vendor.map(\.lastPathComponent) == ["Nested.app"])
+    }
+
     @Test func defaultsAreAlreadyNormalized() {
         #expect(SearchScopes.normalize(SearchScopes.defaults) == SearchScopes.defaults)
     }

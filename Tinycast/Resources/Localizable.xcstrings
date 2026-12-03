@@ -16851,6 +16851,58 @@
         }
       }
     },
+    "*-beta.app or ~/Applications/Games" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app oder ~/Applications/Games"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app o ~/Applications/Games"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app ou ~/Applications/Games"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app、または~/Applications/Games"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app 또는 ~/Applications/Games"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app ou ~/Applications/Games"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app или ~/Applications/Games"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "*-beta.app 或 ~/Applications/Games"
+          }
+        }
+      }
+    },
     "1 Day" : {
       "localizations" : {
         "de" : {
@@ -35481,6 +35533,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选取图标"
+          }
+        }
+      }
+    },
+    "Choose applications or folders to leave out of the launcher." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Apps oder Ordner aus, die vom Launcher ausgeschlossen werden sollen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige las aplicaciones o carpetas que se excluirán del lanzador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez les applications ou dossiers à exclure du lanceur."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランチャーから除外するアプリケーションまたはフォルダを選択します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "런처에서 제외할 응용 프로그램 또는 폴더를 선택하십시오."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha aplicativos ou pastas para excluir do iniciador."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите приложения или папки, которые нужно исключить из лаунчера."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取要排除在启动器之外的应用程序或文件夹。"
           }
         }
       }
@@ -64676,6 +64780,58 @@
         }
       }
     },
+    "Hide an application, or every application in a folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine App oder alle Apps in einem Ordner ausblenden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar una aplicación o todas las aplicaciones de una carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer une application, ou toutes les applications d’un dossier."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリケーション、またはフォルダ内のすべてのアプリケーションを非表示にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "응용 프로그램 하나 또는 폴더 안의 모든 응용 프로그램을 가립니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar um aplicativo, ou todos os aplicativos de uma pasta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть приложение или все приложения в папке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏一个应用程序，或文件夹中的所有应用程序。"
+          }
+        }
+      }
+    },
     "Hide from Root Search" : {
       "localizations" : {
         "de" : {
@@ -77289,6 +77445,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使首字母与光标前的文本保持一致。"
+          }
+        }
+      }
+    },
+    "Matching applications and folders are left out of search. A name like *-beta.app matches anywhere; a path like /Applications/Xcode.app/Contents/Applications hides only that copy." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passende Apps und Ordner werden bei der Suche ausgelassen. Ein Name wie *-beta.app passt überall; ein Pfad wie /Applications/Xcode.app/Contents/Applications blendet nur diese Kopie aus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las aplicaciones y carpetas coincidentes se excluyen de la búsqueda. Un nombre como *-beta.app coincide en cualquier lugar; una ruta como /Applications/Xcode.app/Contents/Applications oculta solo esa copia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les applications et dossiers correspondant à ces règles sont exclus de la recherche. Un nom comme *-beta.app s’applique dans tous les emplacements ; un chemin comme /Applications/Xcode.app/Contents/Applications masque uniquement cette copie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致するアプリケーションとフォルダは検索から除外されます。*-beta.appのような名前はどこでも一致し、/Applications/Xcode.app/Contents/Applicationsのようなパスはそのコピーだけを非表示にします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일치하는 응용 프로그램과 폴더는 검색에서 제외됩니다. *-beta.app 같은 이름은 어디에서든 일치하며, /Applications/Xcode.app/Contents/Applications 같은 경로는 해당 사본만 가립니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicativos e pastas correspondentes ficam fora da busca. Um nome como *-beta.app corresponde em qualquer lugar; um caminho como /Applications/Xcode.app/Contents/Applications oculta apenas essa cópia."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подходящие приложения и папки исключаются из поиска. Имя вроде *-beta.app совпадает где угодно; путь вроде /Applications/Xcode.app/Contents/Applications скрывает только эту копию."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匹配的应用程序和文件夹不会出现在搜索中。像 *-beta.app 这样的名称会在任意位置匹配；像 /Applications/Xcode.app/Contents/Applications 这样的路径只会隐藏该副本。"
           }
         }
       }

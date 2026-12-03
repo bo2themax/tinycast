@@ -37,16 +37,19 @@ enum SearchScopes {
     ]
 
     /// Every `.app` the scopes point at. One subfolder deep; deeper nesting needs its own scope.
-    static func appBundles(in scopes: [String]) -> [URL] {
+    static func appBundles(in scopes: [String], ignoring ignore: FileSearchIgnoreList? = nil) -> [URL] {
         let fm = FileManager.default
         var result: [URL] = []
         for scope in scopes {
             let url = URL(fileURLWithPath: expand(scope))
+            guard !isIgnored(url, by: ignore) else { continue }
             if url.pathExtension == "app" {
-                if fm.fileExists(atPath: url.path) { result.append(contentsOf: withEmbedded(url)) }
+                if fm.fileExists(atPath: url.path) {
+                    result.append(contentsOf: withEmbedded(url, ignoring: ignore))
+                }
                 continue
             }
-            result.append(contentsOf: appBundles(under: url, subfolderDepth: 1))
+            result.append(contentsOf: appBundles(under: url, subfolderDepth: 1, ignoring: ignore))
         }
         var seen = Set<String>()
         return result.filter { seen.insert($0.standardizedFileURL.path).inserted }
@@ -54,7 +57,8 @@ enum SearchScopes {
 
     /// An `.app` is never descended into beyond its embedded-app folders.
     private static func appBundles(
-        under url: URL, subfolderDepth: Int, ancestors: Set<String> = []
+        under url: URL, subfolderDepth: Int, ancestors: Set<String> = [],
+        ignoring ignore: FileSearchIgnoreList?
     ) -> [URL] {
         let fm = FileManager.default
         var isDirectory: ObjCBool = false
@@ -78,13 +82,14 @@ enum SearchScopes {
             }
 
         var result: [URL] = []
-        for item in newestFirst(scopedItems) {
+        for item in newestFirst(scopedItems.filter { !isIgnored($0, by: ignore) }) {
             if item.pathExtension == "app" {
-                result.append(contentsOf: withEmbedded(item, ancestors: ancestors))
+                result.append(contentsOf: withEmbedded(item, ancestors: ancestors, ignoring: ignore))
             } else if subfolderDepth > 0 {
                 result.append(
                     contentsOf: appBundles(
-                        under: item, subfolderDepth: subfolderDepth - 1, ancestors: ancestors))
+                        under: item, subfolderDepth: subfolderDepth - 1, ancestors: ancestors,
+                        ignoring: ignore))
             }
         }
         return result
@@ -115,11 +120,19 @@ enum SearchScopes {
         url.deletingPathExtension().lastPathComponent
     }
 
-    private static func withEmbedded(_ app: URL, ancestors: Set<String> = []) -> [URL] {
+    private static func withEmbedded(
+        _ app: URL, ancestors: Set<String> = [], ignoring ignore: FileSearchIgnoreList?
+    ) -> [URL] {
         [app]
-            + embeddedAppFolders.flatMap {
-                appBundles(under: app.appendingPathComponent($0), subfolderDepth: 0, ancestors: ancestors)
+            + embeddedAppFolders.map { app.appendingPathComponent($0) }
+            .filter { !isIgnored($0, by: ignore) }
+            .flatMap {
+                appBundles(under: $0, subfolderDepth: 0, ancestors: ancestors, ignoring: ignore)
             }
+    }
+
+    private static func isIgnored(_ url: URL, by ignore: FileSearchIgnoreList?) -> Bool {
+        ignore?.excludes(name: url.lastPathComponent, path: url.path) ?? false
     }
 
     private static func trimTrailingSlash(_ path: String) -> String {

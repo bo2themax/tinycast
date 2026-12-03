@@ -28,6 +28,7 @@ extension SettingsBackup {
             compactMode: s.compactMode,
             compactBarCommands: s.compactBarCommands.map(\.rawValue),
             searchScopes: s.searchScopes,
+            applicationIgnorePatterns: s.applicationIgnorePatterns,
             launcherShowsSuggestions: s.launcherShowsSuggestions,
             rootSearchSensitivity: s.rootSearchSensitivity.rawValue,
             openOnCursorScreen: s.openOnCursorScreen,
@@ -271,6 +272,10 @@ extension SettingsBackup {
         }
         if let scopes = s.searchScopes {
             settings.searchScopes = SearchScopes.normalize(scopes)
+            count += 1
+        }
+        if let patterns = s.applicationIgnorePatterns {
+            settings.applicationIgnorePatterns = patterns
             count += 1
         }
         if let flag = s.launcherShowsSuggestions {

@@ -24,6 +24,7 @@ enum SettingsBackupCoverage {
         "compactMode": .compactMode,
         "compactBarCommands": .compactBarCommands,
         "searchScopes": .searchScopes,
+        "applicationIgnorePatterns": .applicationIgnorePatterns,
         "launcherShowsSuggestions": .launcherShowsSuggestions,
         "rootSearchSensitivity": .rootSearchSensitivity,
         "openOnCursorScreen": .openOnCursorScreen,

@@ -25,6 +25,7 @@ extension SettingsAnchor {
     static let generalDeepLinks = Self(tab: .general, title: "Deeplinks")
 
     static let applicationsSearchScopes = Self(tab: .applications, title: "Search Scopes")
+    static let applicationsIgnorePatterns = Self(tab: .applications, title: "Ignore Patterns")
     static let applicationsApplications = Self(tab: .applications, title: "Applications")
 
     static let systemSettingsSystemSettings = Self(tab: .systemSettings, title: "System Settings")

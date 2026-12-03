@@ -28,6 +28,7 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case rootSearchSensitivity = "search.sensitivity"
     case applicationsEnabled = "applications.enabled"
     case searchScopes = "applications.searchScopes"
+    case applicationIgnorePatterns = "applications.ignorePatterns"
     case applications = "applications.apps"
     case systemSettingsEnabled = "systemSettings.enabled"
     case systemSettings = "systemSettings.panes"

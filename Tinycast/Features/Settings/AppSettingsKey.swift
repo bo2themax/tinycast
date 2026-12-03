@@ -25,6 +25,7 @@ enum AppSettingsKey: String, CaseIterable {
     case compactMode = "compactMode"
     case compactBarCommands = "compactBarCommands"
     case searchScopes = "launcherSearchScopes"
+    case applicationIgnorePatterns = "launcherIgnorePatterns"
     case launcherShowsSuggestions = "launcherShowsSuggestions"
     case rootSearchSensitivity = "rootSearchSensitivity"
     case openOnCursorScreen = "openOnCursorScreen"

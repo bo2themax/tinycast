@@ -202,6 +202,9 @@ enum SettingsSearchCatalog {
             group: .applicationsSearchScopes, "Search Scopes",
             keywords: ["folders", "indexed", "locations", "add folder"]),
         .init(
+            group: .applicationsIgnorePatterns, "Ignore Patterns",
+            keywords: ["exclude", "glob", "hide app", "skip", "ignore folder"]),
+        .init(
             group: .applicationsApplications, "Aliases and shortcuts",
             keywords: ["alias", "hotkey", "per app", "hide"])
     ]

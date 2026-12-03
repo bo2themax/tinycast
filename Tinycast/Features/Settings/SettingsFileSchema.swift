@@ -59,6 +59,7 @@ enum SettingsFileSchema {
         case .rootSearchSensitivity: return bind(settings, \.rootSearchSensitivity)
         case .applicationsEnabled: return launcher.kindBinding(for: key, kind: .application)
         case .searchScopes: return bind(settings, \.searchScopes) { SearchScopes.normalize($0) }
+        case .applicationIgnorePatterns: return bind(settings, \.applicationIgnorePatterns)
         case .applications: return launcher.appsBinding(for: key)
         case .systemSettingsEnabled: return launcher.kindBinding(for: key, kind: .systemSettings)
         case .systemSettings: return launcher.panesBinding(for: key)

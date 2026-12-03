@@ -9,6 +9,8 @@ struct ApplicationsSettingsView: View {
 
             SearchScopesSection()
 
+            ApplicationIgnorePatternsSection()
+
             LauncherItemsSection(
                 kind: .application,
                 anchor: .applicationsApplications,
